@@ -1,0 +1,3 @@
+analysis	discovery_genes	evaluable_in_both	same_direction_pct	spearman_rho	same_direction_and_FDR05_pct
+Main: MAGNet ~ group + age + sex	8155	7888	85.1	0.812	68.5
+Sensitivity: MAGNet ~ group + age + sex + race	8155	7888	85.3	0.813	67.6

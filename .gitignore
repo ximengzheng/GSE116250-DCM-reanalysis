@@ -1,0 +1,11 @@
+# Downloaded and intermediate data: recreated by notebook 01, not committed
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Jupyter / R clutter
+.ipynb_checkpoints/
+.Rhistory
+.RData
+.Rproj.user/
