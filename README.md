@@ -60,6 +60,7 @@ Of 8,155 genes differentially expressed (FDR < 0.05) in GSE116250, 7,888 were al
    | `04_replication_and_figure` | cross-cohort summaries and the main figure | `results/tables/replication_summary.tsv`, `results/figures/main_figure.png/.pdf` |
 
 3. **If the download in notebook 01 fails:** NCBI sometimes answers servers with a browser-check page instead of the file. The notebook then prints a link for each file. Open each link in a web browser and upload the file to `data/raw/` (either the `.tsv.gz` or the decompressed `.tsv` works), then rerun notebook 01. The three files are `GSE116250_raw_counts_GRCh38.p13_NCBI.tsv.gz`, `GSE141910_raw_counts_GRCh38.p13_NCBI.tsv.gz` and `Human.GRCh38.p13.annot.tsv.gz`.
+   **Backup copy on CoCalc:** the same three files (decompressed `.tsv`) are stored in my course CoCalc project (*Ximeng Zheng – 000_BIOM5350-2026*) at `~/GSE116250-DCM-reanalysis/data/raw/`. Copy them into `data/raw/` of your clone and rerun notebook 01.
 4. **Memory:** the MAGNet count table is large (hundreds of samples). If the kernel is killed while reading it, close other running notebooks and rerun.
 
 ## Software
