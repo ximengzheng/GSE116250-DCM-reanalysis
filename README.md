@@ -15,6 +15,7 @@ Which genes are differentially expressed in left ventricular tissue from patient
 
 - **Input:** NCBI-generated raw gene counts (GRCh38.p13) for each series, the matching human gene annotation table, and GEO sample metadata.
 - The two datasets are analysed **separately** with the same pipeline and are never merged, so that between-study differences are not mistaken for biology (Leek et al., 2010).
+- **Data location:** on CoCalc the input files are in `~/P00_Final_Project_Data/`, and the code reads them from there automatically (set in `R/setup.R`). Nothing needs to be moved. If that folder does not exist, the files are downloaded into `data/raw/` instead.
 - All files are public and are downloaded automatically by `notebooks/01_download_and_verify.ipynb`. If NCBI blocks the automatic download (it sometimes returns a browser-check page to servers), the notebook prints the exact link for each file: open it in a web browser and place the file in `data/raw/`. The notebook accepts the `.tsv.gz` file or its decompressed `.tsv`.
 
 ## Repository structure
@@ -39,6 +40,10 @@ docs/implementation_plan.md   pre-specified analysis decisions
 docs/ai_chat_history/         AI prompts and chat history
 ```
 
+## Display item of merit
+
+Figure 1 of the write-up is produced by `notebooks/04_replication_and_figure.ipynb` and saved as **`results/figures/main_figure.png`** (and `main_figure.pdf`). The numbers in it are in `results/tables/replication_summary.tsv`.
+
 ## Main result
 
 Of 8,155 genes differentially expressed (FDR < 0.05) in GSE116250, 7,888 were also tested in MAGNet. Of these, 85.1% changed in the same direction in MAGNet, 68.5% changed in the same direction with FDR < 0.05, and the Spearman correlation of log2 fold changes was 0.81. Adding race to the MAGNet model left these numbers almost unchanged (85.3%, 67.6%, 0.81). NPPA, NPPB and MYH6 changed in the expected direction in both cohorts. Figure: `results/figures/main_figure.png`; numbers: `results/tables/replication_summary.tsv`.
@@ -60,7 +65,7 @@ Of 8,155 genes differentially expressed (FDR < 0.05) in GSE116250, 7,888 were al
    | `04_replication_and_figure` | cross-cohort summaries and the main figure | `results/tables/replication_summary.tsv`, `results/figures/main_figure.png/.pdf` |
 
 3. **If the download in notebook 01 fails:** NCBI sometimes answers servers with a browser-check page instead of the file. The notebook then prints a link for each file. Open each link in a web browser and upload the file to `data/raw/` (either the `.tsv.gz` or the decompressed `.tsv` works), then rerun notebook 01. The three files are `GSE116250_raw_counts_GRCh38.p13_NCBI.tsv.gz`, `GSE141910_raw_counts_GRCh38.p13_NCBI.tsv.gz` and `Human.GRCh38.p13.annot.tsv.gz`.
-   **Backup copy on CoCalc:** the same three files (decompressed `.tsv`) are stored in my course CoCalc project (*Ximeng Zheng – 000_BIOM5350-2026*) at `~/GSE116250-DCM-reanalysis/data/raw/`. Copy them into `data/raw/` of your clone and rerun notebook 01.
+   **Copy on CoCalc:** all input files are already in `~/P00_Final_Project_Data/` in my CoCalc project, so on CoCalc no download is needed.
 4. **Memory:** the MAGNet count table is large (hundreds of samples). If the kernel is killed while reading it, close other running notebooks and rerun.
 
 ## Software

@@ -10,7 +10,13 @@ if (dir.exists(user_lib)) .libPaths(c(user_lib, .libPaths()))
 
 # Notebooks live in notebooks/, so the project root is one level up.
 PROJ     <- normalizePath("..")
-DIR_RAW  <- file.path(PROJ, "data", "raw")        # downloaded files (not committed)
+
+# Raw input files. The course asks that data live in ~/P00_Final_Project_Data
+# on CoCalc, so that folder is used when it exists. Otherwise the files are
+# downloaded into data/raw/ inside this repository.
+DATA_COURSE <- file.path(Sys.getenv("HOME"), "P00_Final_Project_Data")
+DIR_RAW  <- if (dir.exists(DATA_COURSE)) DATA_COURSE else file.path(PROJ, "data", "raw")
+message("Reading raw data from: ", DIR_RAW)
 DIR_PROC <- file.path(PROJ, "data", "processed")  # intermediate files (not committed)
 DIR_FIG  <- file.path(PROJ, "results", "figures") # figures (committed)
 DIR_TAB  <- file.path(PROJ, "results", "tables")  # result tables (committed)
